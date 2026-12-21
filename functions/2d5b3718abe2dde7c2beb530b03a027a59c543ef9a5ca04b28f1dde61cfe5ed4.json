@@ -1,0 +1,44 @@
+{
+  "format": "gen-function/1",
+  "function": {
+    "id": "money#split",
+    "kind": "proved",
+    "instructions": "Splits total between people. Result: {\"shares\": [integer]}.",
+    "params": [
+      "total",
+      "people"
+    ],
+    "spec": null,
+    "code": "f30300aaf40302aaf50303aa160080d23f0800f1e1070054170080d2a0120010210080d24500009440120030210180d242000094170080d2600640f9f80300aac0110050210080d23c000094170080d2ff0218ebaa040054970000b4e0100070210080d235000094f80f1ff8600240f9e00f1ff8600640f9e10300aae00741f850000094e00f1ff8e00317aae00f1ff8600240f9e00f1ff8600640f9e10300aae00741f85b000094e10300aae00741f81f0001ebe0a79f9a600000b4200080d202000014000080d2e10300aae00741f8000001abe601005423000094f80741f8f7060091dbffff17a00c0010210080d212000094400c0030210080d20f00009401000014e00316aa080080d2010000d4160080d260090010810280d20b000094f9ffff17160080d260090010810380d206000094f4ffff17c902018b297100913f0115eb08ffff54c10000b409144038896a3638d6060091210400f181ffff54c0035fd6fe0f1df8ea0300aa5f0100f14a000054ea030acbebc300914c0180d24909cc9a2da90c9badc100916dfd1f38ea0309aa6affffb51f0000f16a000054ad0580d26dfd1f38e0030baae1c3009121000bcbe1ffff97fe0743f8c0035fd6410200b4090080923f0009eb810000540900f0d21f0009ebc0f9ff54090cc19a2a81019b5f0100f1ca0000543f0000f16c0000542905009102000014290500d1e00309aac0035fd6000080d2c0035fd6610100b4090cc19a2a81019b5f0100f1ca0000543f0000f16c0000544a0101cb020000144a01018be0030aaac0035fd67b226572726f72223a224f564552464c4f57227d7b226572726f72223a22524553554c545f544f4f5f4c41524745227d7b22736861726573223a5b2c5d7d"
+  },
+  "examples": [
+    {
+      "args": {
+        "people": 3,
+        "total": 1000
+      },
+      "exact": true,
+      "result": {
+        "shares": [
+          334,
+          333,
+          333
+        ]
+      }
+    }
+  ],
+  "publisher": {
+    "name": "gen",
+    "key": "7ed0c12bac8185966cd1037016ab49a01150020926a17a4ace3f797b33dd64e6"
+  },
+  "digest": "2d5b3718abe2dde7c2beb530b03a027a59c543ef9a5ca04b28f1dde61cfe5ed4",
+  "signature": "c382c2c9ac9c7842058a0ec060ebd6bd625b5ac66c6969fa15150b6753182a427b00c0f5338b55d9a3b99b91abffa5387c6287408b7af7f68864c0d60ed4830e",
+  "note": {
+    "published": "2026-12-22",
+    "source": "re-published from test (d055883c518a39a8)"
+  },
+  "proof": {
+    "program": "  { params := [\"total\", \"people\"],\n    fields := [(\"shares\", .list (.arg 1)\n      (.add (.div (.arg 0) (.arg 1)) (.ite (.lt .idx (.mod (.arg 0) (.arg 1))) (.lit 1) (.lit 0))))] }\n\n",
+    "proof": "theorem sum_aux (q r : Int) (n : Nat) (hr : 0 ≤ r) :\n    ((List.range n).map fun (i : Nat) => q + (if (i : Int) < r then 1 else 0)).sum\n      = n * q + min r n := by\n  induction n with\n  | zero => simp; omega\n  | succ n ih =>\n    rw [List.range_succ, List.map_append, List.sum_append, ih]\n    simp [Int.add_mul]\n    split <;> omega\n\ntheorem cell_correct : Gen.Specs.MoneySplit.spec cell := by\n  refine ⟨rfl, ?_⟩\n  intro total people ht hp\n  have hr0 := Int.emod_nonneg total (Int.ne_of_gt hp)\n  have hrn := Int.emod_lt_of_pos total hp\n  have hdm := Int.mul_ediv_add_emod total people\n  refine ⟨_, rfl, ?_, ?_, ?_⟩\n  · simp [Expr.eval]\n  · have h := sum_aux (total / people) (total % people) people.toNat hr0\n    simp [Expr.eval] at *\n    rw [h]\n    have : max people 0 = people := by omega\n    rw [this]; omega\n  · simp [Expr.eval]\n    intro i _ j _\n    split <;> split <;> omega\n"
+  }
+}

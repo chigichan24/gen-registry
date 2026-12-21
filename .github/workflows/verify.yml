@@ -1,0 +1,27 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    name: Signatures, digests and Lean proofs of every bundle
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out gen (tools/registry.py, tools/pcc.py, proofs/)
+        uses: actions/checkout@v4
+        with:
+          repository: chigichan24/gen
+          path: gen
+      - name: Install Lean (version from gen/proofs/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the Cell language and specs
+        working-directory: gen/proofs
+        run: lake build
+      - name: Verify the registry (proof-carrying Cells only)
+        run: python3 gen/tools/registry.py verify . --proved-only

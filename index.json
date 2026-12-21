@@ -1,15 +1,24 @@
 {
   "format": "gen-registry/1",
-  "functions": {},
+  "functions": {
+    "money#split": [
+      "2d5b3718abe2dde7c2beb530b03a027a59c543ef9a5ca04b28f1dde61cfe5ed4"
+    ]
+  },
   "collections": {
     "camera": {
       "title": "Camera",
-      "needs": ["camera#info", "camera#capture"],
+      "needs": [
+        "camera#info",
+        "camera#capture"
+      ],
       "functions": []
     },
     "money": {
       "title": "Money",
-      "functions": []
+      "functions": [
+        "money#split"
+      ]
     }
   }
 }
