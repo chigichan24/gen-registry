@@ -1,0 +1,15 @@
+{
+  "format": "gen-registry/1",
+  "functions": {},
+  "collections": {
+    "camera": {
+      "title": "Camera",
+      "needs": ["camera#info", "camera#capture"],
+      "functions": []
+    },
+    "money": {
+      "title": "Money",
+      "functions": []
+    }
+  }
+}
