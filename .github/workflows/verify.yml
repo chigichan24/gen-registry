@@ -13,7 +13,7 @@ jobs:
       - name: Check out gen (tools/registry.py, tools/pcc.py, proofs/)
         uses: actions/checkout@v4
         with:
-          repository: chigichan24/gen
+          repository: gen-mobile/gen
           path: gen
       - name: Install Lean (version from gen/proofs/lean-toolchain)
         run: |
