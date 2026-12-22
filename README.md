@@ -1,6 +1,6 @@
 # gen-registry
 
-The official Function registry for [gen](https://github.com/chigichan24/gen),
+The official Function registry for [gen](https://github.com/gen-mobile/gen),
 the phone OS that generates what it needs when you need it.
 
 When gen meets a Function it does not have, it can ask a registry before
@@ -13,7 +13,7 @@ You never need it. gen works without any registry, and the user can answer
 own registry is just as valid: it is a directory of static files.
 
 The format, the checks and the tools are in gen's
-[docs/registry.md](https://github.com/chigichan24/gen/blob/main/docs/registry.md).
+[docs/registry.md](https://github.com/gen-mobile/gen/blob/main/docs/registry.md).
 
 ## What is here
 
@@ -46,9 +46,9 @@ only here; gen itself has no notion of it.
 
 ```sh
 # in a gen checkout
-tools/qemu.py --model fake --registry https://raw.githubusercontent.com/chigichan24/gen-registry/main \
+tools/qemu.py --model fake --registry https://raw.githubusercontent.com/gen-mobile/gen-registry/main \
     --type "split the bill" --wait 30
-tools/registry.py list https://raw.githubusercontent.com/chigichan24/gen-registry/main
+tools/registry.py list https://raw.githubusercontent.com/gen-mobile/gen-registry/main
 ```
 
 ## Publishing
